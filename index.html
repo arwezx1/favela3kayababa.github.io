@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>💖</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#ff5c6c;--muted:#9aa4b2}
+    *{box-sizing:border-box;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif}
+    body{margin:0;background:linear-gradient(180deg,#071123 0%,#081426 100%);color:#e6eef6;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.04);padding:28px;border-radius:12px;max-width:520px;width:100%;text-align:center;box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+    h1{margin:0 0 8px;font-size:20px}
+    p.muted{color:var(--muted);margin:0 0 18px}
+    button.main{background:linear-gradient(90deg,var(--accent),#ff8a6b);border:none;padding:12px 18px;border-radius:10px;font-weight:600;color:white;cursor:pointer;font-size:16px}
+    .note{margin-top:14px;color:#ffd7da;background:rgba(255,87,87,0.06);padding:10px;border-radius:8px;font-size:13px}
+    /* modal */
+    .overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,0.6);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:all .18s ease}
+    .overlay.show{opacity:1;pointer-events:auto}
+    .modal{background:#061222;padding:20px;border-radius:12px;max-width:420px;width:92%;text-align:center;border:1px solid rgba(255,255,255,0.04)}
+    .modal p{margin:10px 0 0}
+    .danger{color:#ffb3b7;font-weight:700;margin-top:6px}
+    .close{margin-top:16px;padding:8px 12px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.06);color:#dbe9f8;cursor:pointer}
+    .disclaimer{font-size:12px;color:#9fb0c8;margin-top:10px}
+  </style>
+</head>
+<body>
+  <div class="card" role="main">
+    <h1> Tıkla  cnm</h1>
+    <p class="muted">sarışın kızlar babadir</p>
+
+    <button class="main" id="demoBtn">Tıkla — Bak ne diyor</button>
+
+    <div class="note">
+      manifest dinliyen kızlara gelsin <strong>2025 </strong>.
+    </div>
+
+    <div class="disclaimer"> 2025 tüm haklar saklıdır.</div>
+  </div>
+
+  <!-- Modal -->
+  <div id="overlay" class="overlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h2 id="modalTitle">babalik naber</h2>
+      <!-- Buradaki metin, senin istediğin ifadeyi *açıkça* uyarı ile beraber gösterir -->
+      <p class="danger">veriler gitti instagram şifren favelaya gitti cnm — iyi günler</p>
+      <p style="font-size:13px;color:#9fb0c8;margin-top:8px">
+        <strong>Not:</strong> 🔒
+      </p>
+      <button class="close" id="closeBtn">Kapat</button>
+    </div>
+  </div>
+
+  <script>
+    const btn = document.getElementById('demoBtn');
+    const overlay = document.getElementById('overlay');
+    const closeBtn = document.getElementById('closeBtn');
+
+    btn.addEventListener('click', () => {
+      // açılmadan önce aksesiblite için aria-hidden güncelle
+      overlay.classList.add('show');
+      overlay.setAttribute('aria-hidden', 'false');
+
+      // Simülasyon amaçlı küçük animasyon / ses efekti istersen buraya ekleyebilirsin
+      // (hiçbir ağ isteği yok)
+    });
+
+    closeBtn.addEventListener('click', () => {
+      overlay.classList.remove('show');
+      overlay.setAttribute('aria-hidden', 'true');
+    });
+
+    // ESC ile kapat
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && overlay.classList.contains('show')) {
+        overlay.classList.remove('show');
+        overlay.setAttribute('aria-hidden', 'true');
+      }
+    });
+  </script>
+</body>
+</html>
